@@ -41,8 +41,8 @@ class ControllerSingUp:
             session.commit()
             return 1
         
-        except:
-            return 3
+        except:  # noqa: E722
+            return 6
 
 class ControllerLogin:
     @classmethod
@@ -55,3 +55,39 @@ class ControllerLogin:
             return {"logado": True, "id": logged_in[0].id}
         else:
             return False
+
+def colors(color=0):
+    if color == 0:
+        return "\033[m"#limpa
+    if color == 1:
+        return "\033[1;31m"#vermelho
+    if color == 2:
+        return "\033[1;32m"#verde
+    if color == 3:
+        return "\033[1;33m"#amarelo
+    if color == 4:
+        return "\033[1;34m"#azul
+
+def title(txt):
+    print("="*40)
+    print(f"{txt:=^40}")
+    print("="*40)
+
+def table(list):
+    title(" MENU PRINCIPAL ")
+    for c in range(len(list)):
+        print(f"{colors(3)}{c + 1}{colors()} => {colors(4)}{list[c]}{colors()}")
+    print("=" * 40)
+
+def read_int(txt):
+    while True:
+        try:
+            num = int(input(txt))
+        except (ValueError, TypeError):
+            print(f"{colors(1)}ERRO! Por favor, digite um numero inteiro valido.{colors()}")
+            continue
+        except KeyboardInterrupt:
+            print(f"{colors(1)}Usuario preferiu não informar os numeros.{colors()}")
+            continue
+        else:
+            return num
